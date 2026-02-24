@@ -1,0 +1,191 @@
+% main.tex
+% Recomendado: compilar con XeLaTeX o LuaLaTeX
+\documentclass[11pt,oneside]{scrreprt} % KOMA-Script, buen aspecto para documentación técnica
+
+% -----------------------
+%  PAQUETES Y PREAMBULO
+% -----------------------
+\usepackage{fontspec}            % para usar fuentes del sistema (Xe/LuaLaTeX)
+\setmainfont{DejaVu Serif}       % ejemplo; cámbiala por tu preferida
+\usepackage{polyglossia}         % manejo de idiomas
+\setdefaultlanguage{spanish}
+
+\usepackage{microtype}           % espaciado y ligaduras mejoradas
+\usepackage{geometry}
+\geometry{a4paper,margin=25mm}
+
+\usepackage{graphicx}            % incluir imágenes
+\usepackage{grffile}             % nombres largos de imágenes
+\usepackage{caption}
+\usepackage{subcaption}          % subfiguras
+
+\usepackage{tikz}                % diagramas y esquemas conceptuales
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+
+\usepackage{amsmath,amssymb}     % símbolos matemáticos (si necesitas)
+\usepackage{booktabs}            % tablas mejoradas
+
+\usepackage{hyperref}            % enlaces, referencias
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+
+% Código fuente: lstlisting (recomendado) o listings (alternativa)
+% lstlisting requiere --shell-escape y pygments instalado.
+% \usepackage{lstlisting} problemas con bleeding-edge (tl) y bleeding-edge (arch)
+\usepackage{listings}         % alternativa si no puedes usar lstlisting
+\usepackage{xcolor}
+
+
+\usepackage{tcolorbox}           % cajitas de notas, tips
+\tcbuselibrary{theorems,skins}
+
+% bibliografía con biblatex (biber)
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\addbibresource{refs.bib}
+
+% encabezados/pie
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\leftmark}
+\fancyfoot[CE,CO]{\thepage}
+
+% -----------------------
+%  CONFIGURACIÓN PERSONAL
+% -----------------------
+% lstlisting settings (coloca aquí el estilo de resaltado)
+%\setminted{
+%  fontsize=\small,
+%  breaklines=true,
+%  numbersep=5pt,
+%  linenos=true,
+%  frame=lines
+%}
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  numbers=left,
+  numberstyle=\tiny,
+  frame=single,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  stringstyle=\color{green!50!black}
+}
+
+% cajas reutilizables
+\newtcolorbox{tipbox}{colback=blue!5,colframe=blue!40!black,boxrule=0.8pt,arc=3pt}
+\newtcolorbox{warnbox}{colback=red!5,colframe=red!60!black,boxrule=0.8pt,arc=3pt}
+
+% -----------------------
+%  METADATOS
+% -----------------------
+\title{Configuración inicial de i3wm y Sway en Arch Linux}
+\author{Tu nombre}
+\date{\today}
+
+% -----------------------
+%  DOCUMENTO
+% -----------------------
+\begin{document}
+\maketitle
+\begin{abstract}
+Guía de referencia y recopilación de métodos para conseguir un sistema inicial razonable en Arch Linux,
+partiendo desde la TTY hasta un escritorio minimalista con i3wm (Xorg) o sway (Wayland).
+Incluye ejemplos de configuración, diagramas conceptuales y buenas prácticas.
+\end{abstract}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter{Introducción}
+\input{chapters/introduction.tex}
+
+\chapter{Preparación desde la TTY}
+\input{chapters/from-tty.tex}
+%\section{Particionado y montaje (si aplica)}
+\section{Instalación mínima}
+\input{chapters/minimal-install.tex}
+\section{Gestor de paquetes y reflector} 
+\input{chapters/reflector-configuration.tex}
+
+\chapter{Stack de red}
+\section{iwctl (iwd) -- conexión Wi-Fi desde TTY}
+\input{chapters/iwd-configuration.tex}
+
+\section{NetworkManager (alternativa)}
+\input{chapters/network-manager-configuration.tex}
+\section{Configuración de DNS / resolv.conf}
+\input{chapters/DNS.tex}
+
+
+\chapter{Stack gráfico: i3wm (Xorg) y sway (Wayland)}
+\section{Diferencias conceptuales: Xorg vs Wayland}
+\input{chapters/i3vsSway.tex}
+
+\section{i3wm (Xorg)}
+\input{chapters/i3wm-configuration.tex}
+
+\section{sway (Wayland)}
+\input{chapters/sway-configuration.tex}
+
+
+\section{Recursos gráficos compartidos}
+\input{chapters/fonts-icons-themes.tex}
+
+
+\chapter{Polkit, permisos y pulseaudio/pipewire}
+\section{polkit: por qué y ejemplos de reglas simples}
+\input{chapters/polkit-intro.tex}
+\section{Audio: PipeWire como backend moderno}
+\input{chapters/pipewire-intro.tex}
+
+\chapter{Ricing y estética}
+\section{.Xresources, themes y notify\_send}
+\input{chapters/themes-ricing.tex}
+\section{Wallpaper, bar (i3bar, waybar), y launchers (rofi)}
+\input{chapters/wallpapers-rofi.tex}
+\section{Ejemplos de configuración para picom, waybar y rofi}
+\input{chapters/picom-waybar-rofi-examples.tex}
+
+\chapter{Herramientas extra y flujo de trabajo}
+\section{Terminales recomendadas y atajos}
+\input{chapters/TUIs-recommended.tex}
+\section{Programas de usuario: gestor de archivos, navegador, terminal, compositor de texto}
+\input{chapters/userspace-programs-recommended.tex}
+
+\chapter{Solución de problemas y checklist}
+\section{Logs relevantes (journalctl, Xorg.0.log, sway logs)}
+\input{chapters/logs-check.tex}
+\section{Problemas frecuentes}
+\input{chapters/problems.tex}
+
+\appendix
+\chapter{Cheat sheets}
+\input{chapters/cheatsheet.tex}
+
+\chapter{Ejemplo de diagrama conceptual}
+% ejemplo TikZ sencillo
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node/.style={rectangle, draw, rounded corners, minimum width=3.2cm, minimum height=6mm, align=center},
+  arr/.style={-Latex, thick}
+]
+\node[node] (tty) {TTY / Shell};
+\node[node, right=2.4cm of tty] (net) {Red \\ (iwctl / NM)};
+\node[node, right=2.4cm of net] (wm) {Stack Gráfico \\ (i3 / sway)};
+\node[node, below=of wm] (audio) {Audio \\ (PipeWire)};
+\draw[arr] (tty) -- (net);
+\draw[arr] (net) -- (wm);
+\draw[arr] (wm) -- (audio);
+\end{tikzpicture}
+\caption{Flujo general desde TTY hasta entorno gráfico}
+\end{figure}
+
+% -----------------------
+%  BIBLIOGRAFÍA
+% -----------------------
+\nocite{*} % elimina si no quieres todas las referencias del .bib
+\printbibliography
+
+\end{document}
