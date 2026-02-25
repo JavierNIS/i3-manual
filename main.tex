@@ -10,6 +10,8 @@
 \usepackage{polyglossia}         % manejo de idiomas
 \setdefaultlanguage{spanish}
 
+\usepackage{menukeys}            % Para poner mejor las combinaciones de teclas
+
 \usepackage{microtype}           % espaciado y ligaduras mejoradas
 \usepackage{geometry}
 \geometry{a4paper,margin=25mm}
@@ -39,7 +41,7 @@
 \tcbuselibrary{theorems,skins}
 
 % bibliografía con biblatex (biber)
-\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
 \addbibresource{refs.bib}
 
 % encabezados/pie
@@ -75,11 +77,13 @@
 \newtcolorbox{tipbox}{colback=blue!5,colframe=blue!40!black,boxrule=0.8pt,arc=3pt}
 \newtcolorbox{warnbox}{colback=red!5,colframe=red!60!black,boxrule=0.8pt,arc=3pt}
 
+\newcommand{\pkg}[1]{\texttt{#1}}
+
 % -----------------------
 %  METADATOS
 % -----------------------
 \title{Configuración inicial de i3wm y Sway en Arch Linux}
-\author{Tu nombre}
+\author{Javier Niño Sánchez}
 \date{\today}
 
 % -----------------------
@@ -185,7 +189,7 @@ Incluye ejemplos de configuración, diagramas conceptuales y buenas prácticas.
 % -----------------------
 %  BIBLIOGRAFÍA
 % -----------------------
-\nocite{*} % elimina si no quieres todas las referencias del .bib
+%\nocite{*} % elimina si no quieres todas las referencias del .bib
 \printbibliography
 
 \end{document}

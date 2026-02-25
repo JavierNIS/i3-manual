@@ -1,4 +1,33 @@
 \section{Objetivo}
-Breve explicación del objetivo del documento, alcance y supuestos (ej. el usuario parte desde TTY, o ya viene desde GNOME).
+Este manual pretende recopilar el proceso de configuración de un sistema basado en
+GNU/Linux\cite{gnu-linux} que utiliza gestores de ventanas manuales como i3\cite{i3wm-landing} y sway\cite{sway-landing}. Se ofrecen
+soluciones a las posibles necesidades de los usuarios de dichos gestores de ventana.
+Este manual existe con el objetivo de centralizar la documentación para su futura consulta.\\
+
+La distribución utilizada en el manual es Arch Linux, esto se debe a su extensa documentación,
+instalación base minimalista y el software disponible a través del gestor de paquetes\cite{package-manager}\footnote{Un gestor de paquetes es software utilizado, generalmente en distribuciones para facilitar la instalación, gestión y eliminación de software de manera controlada} 
+pacman\cite{pacman}.\\
+
+Se busca demostrar que no es necesario tener un entorno de escritorio para tener un sistema
+perfectamente funcional, y que, por lo tanto, no es necesario depender exclusivamente en un
+suite de software que en un futuro puede cambiar a un estado no deseado.
+
+\section{Motivación}
+Este manual pretende compartir conocimientos relacionados con el funcionamiento de Linux, así como
+ofrecer una guía básica que pueda ser utilizada para empezar a configurar un sistema GNU/Linux. \\
+
+Esta guía pretende ser un documento en el que se pueda ya no solo aprender a configurar i3wm o sway,
+sino que sea un resumen del funcionamiento del sistema operativo para futuro estudio.
+
 \section{Convenciones}
-Explica convención de comandos (shell), archivos de configuración y dónde poner capturas/schemes.
+En este manual, se establecerá \$XDG\_CONFIG\_HOME en \$HOME/.config, de forma que la mayoría de
+la configuración se realizará en este directorio. A su vez, se recomienda tener un directorio
+auxiliar (\$HOME/.i3) para guardar posibles configuraciones extra y scripts utilizados para i3wm. \\
+
+Por regla general se utilizará BASH (Bourne Again Shell) para los comandos utilizados,
+así como lenguaje de scripting. Para los directorios, se usará como base \$HOME, usando
+como locale es\_ES-utf8\\
+
+Se asume que el usuario no ha instalado ningún entorno de escritorio, pero este manual
+se puede seguir perfectamente aún si se ha instalado algún entorno.
+

@@ -1,0 +1,15 @@
+\subsection{¿Qué es un TTY?}
+
+Un TTY\cite{TTY-emulator}\footnote{TeleTYpewritter} en GNU/Linux supone un emulador de terminal\footnote{Se entiende por emulador de terminal todo software que intente simular el comportamiento de las terminales originales que tenían los ordenadores antiguamente} en el cual se pueden ejecutar
+comandos para interactuar con el kernel y los recursos del hardware. Usualmente, en sistemas
+Linux habrá 7 TTYs virtuales, accesibles mediante \keys{Ctrl + Alt + F1} hasta \keys{Ctrl + Alt +F6}.\\
+
+Por regla general, las distribuciones usarán la primera TTY para el login y la última
+para el entorno gráfico, pero esto depende de cada distribución y de como se gestione
+la interfaz gráfica.\\
+
+Cada TTY tiene sus propios streams de entrada y salida, por lo que permite usar múltiples
+terminales de manera independiente. En nuestro caso, la TTY actuará como terminal
+principal para la instalación inicial, no nos preocuparemos porque la interfaz gráfica
+esté en la última TTY o en la primera, por regla general, el greeter se encargará de gestionar
+estos asuntos.
