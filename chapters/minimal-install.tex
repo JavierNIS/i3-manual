@@ -1,20 +1,66 @@
+%TODO: revisar que estas es la lista de paquetes que realmente se necesita, se podrían incluir bash con el comando a ejecutar
 Hay que descargar múltiples paquetes para que el sistema pueda funcionar correctamente,
-en la guía de instalación de Arch Linux\cite{install-essential}, entre ellos, el microcode
-(\pkg{amd-ucode}, \pkg{intel-ucode}), firmware (\pkg{linux-firmware}, \pkg{sof-firmware}), un gestor para redes (\pkg{iwd} o \pkg{NetworkManager}),
-un editor de texto (\pkg{nano}, \pkg{vim}, \pkg{nvim}), y documentación (\pkg{man}). También es necesario instalar algún polkit
-para la gestión de sesiones.\\
+nos basaremos en la guía de instalación de Arch Linux\cite{install-essential}, que incluye los siguientes paquetes:
+\begin{itemize}
+  \item \pkg{amd-ucode} o \pkg{intel-ucode}: Microcode para la CPU del sistema. \textbf{Instalar solo uno}.
+  \item \pkg{linux-firmware}, \pkg{sof-firmware}: Instalacion del firmware necesario, linux-firmware es firmware general
+    que podría ser necesario para mkinitcpio y otras utilidades del sistema, sof-firmware es firmware dedicado para audio.
+    \textbf{Instalar ambos}.
+  \item \pkg{iwd} o \pkg{NetworkManager}: Gestores del stack de red desde el espacio de usuario. Se pueden utilizar software
+    como \pkg{wpa\_supplicant}, pero para en el manual se usará \pkg{iwd} o \pkg{NetworkManager}. Se recomienda \textbf{instalar solo uno}, puede
+    haber conflictos si ambos están funcionando en el sistema al mismo tiempo. Se priorizará \pkg{iwd}, ya que no hay buenos argumentos
+    para utilizar \pkg{NetworkManager} (que puede usar \pkg{iwd} como backend) si solo se quiere gestionar conexiones Wi-Fi.
+  \item \pkg{nano}, \pkg{vim}, \pkg{nvim} y \pkg{emacs}: Editores de texto destacados. \textbf{Se recomienda instalar nano por lo menos}.
+  \item \pkg{man}: Documentación para sistemas POSIX.
+\end{itemize}
+
+Aunque no es mencionado directamente en la guía, se recomienda instalar un polkit\cite{polkit-arch} para la gestión de sesiones.
+Observando las opciones resulta evidente que habrá que tener cuidado con la elección que hagamos. Nuestro objetivo es encontrar
+un polkit ligero y que sea compatible tanto con X11 y sway, trayendo consigo el menor número de dependencias posible.
+
+En base a estos criterios (aunque se recomienda experimentar con otros polkit) se usará \pkg{polkit-gnome}.
 
 También hay que instalar software adicional dependiendo del gestor de ventanas que utilicemos.
 A continuación se detallará el software que se necesita o se recomienda instalar.
+
+%TODO: incluir en un aviso que el software necesario para configurar otros stacks se mencionará después, ya que esta es la instalación mínima
+
 \subsection{Software para i3wm y sway}
-Se recomienda instalar una terminal aparte\footnote{aunque i3wm por ejemplo incluye su propio terminal}, como \pkg{Alacritty}.
-También se instalarán programas como \pkg{htop} (procesador), \pkg{nvtop} (tarjeta gráfica) y \pkg{btop} (general) para monitorización.
-Para el control del brillo de la pantalla, \pkg{brightnessctl} es muy buena herramienta.
-Como herramienta para gestión de wifi y para bluetooth se puede utilizar \pkg{impala} y \pkg{bluetoothtui},
-ambos funcionarán tanto en i3wm como sway ya que son TUIs. De la misma manera, se puede instalar
-\pkg{ranger} como file manager.
+\begin{itemize}
+  \item \pkg{Alacritty}: Emulador de terminal\footnote{Gestores de ventana como i3wm ya incluyen su propia terminal, pero es preferible usar otras} recomendado.
+  \item \pkg{htop}, \pkg{nvtop}, \pkg{btop}: TUIs\footnote{Terminal User Interface, un programa cuya interfaz gráfica se renderiza en el terminal, normalmente usando librerías como ncurses.} para gestión de recursos.
+    \pkg{htop} es sobre todo para procesador, \pkg{nvtop} es para GPUs y \pkg{btop} es para el sistema en general.
+  \item \pkg{brightnessctl}: CLI para la gestión del brillo de las pantallas. Muy útil para scripts.
+  \item \pkg{impala}: TUI para gestión de conexiones Wi-Fi.
+  \item \pkg{bluetoothtui}: TUI para gestión de dispositivos bluetooth.
+  \item \pkg{ranger}: TUI file manager.
+  \item \pkg{yay}: Gestor de paquetes de la AUR.
+  \item \pkg{fzf}: Fuzzy finder para archivos del sistema. Extremadamente potente.
+\end{itemize}
 
+En base a esta lista, es fácil percatarse de que la mayoría de aplicaciones mencionadas no dependen del servidor gráfico
+que el usuario haya iniciado en su sesión actual. Esto se debe a que, para esta sección, se ha buscado maximizar la compatibilidad
+de los programas con los sistemas que se basan en i3wm (X11) y sway (wayland).
 \subsection{Software para i3wm}
+\begin{itemize}
+  \item \pkg{i3}: Paquete principal de i3wm. Incluye los paquetes \pkg{i3-wm} (window manager), \pkg{i3blocks} \pkg{i3status} (programas para escribir status en i3bar mediante stdout) y \pkg{i3lock} (screen locker).
+  \item \pkg{feh}: Programa simple para visualizar imágenes, y establecer fondos de pantalla. Si se quiere una aplicación
+    que se encargue exclusivamente de establecer fondos de pantalla, se puede utilizar \pkg{nitrogen}.
+  \item \pkg{rofi}: Posiblemente de los mejores programas que se han creado para X11, es un program launcher que permite la creación de modos. Permite hacer de todo, en este manual
+    se utilizará junto \pkg{rofimoji} (listado de emojis para poder utilizarlos de manera conveniente), \pkg{rofi-calc} (calculadora rápida).
+    Pero también se puede usar como un power menu o como un gestor de portapapeles.
+  \item \pkg{maim}: Para capturas de pantalla.
+  \item \pkg{xorg-xrandr}: Para gestión de resoluciones, tasas de refresco y posicionamiento de las pantallas.
 
+  \item \textbf{Opcionales:}
+  \begin{itemize}
+    \item \pkg{polybar}: Programa para reemplazar i3bar en el caso de que se quiera configurar a mayor profundidad el status-line.
+    \item \pkg{clipmenu}: Programa para gestión de historial del portapapeles.
+    \item \pkg{rofi-bluetooth}: Modo de rofi para gestión de dispositivos bluetooth conectados.
+  \end{itemize}
+\end{itemize}
+
+%TODO: Aterrizar porque se usan estos programas y porqué no se incluye nada relacionado con el stack de red y audio
 
 \subsection{Software para sway}
+En desarrollo

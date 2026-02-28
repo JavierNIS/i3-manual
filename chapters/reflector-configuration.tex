@@ -1,3 +1,10 @@
-\begin{tipbox}
-Si usas \texttt{reflector} recuerda actualizar mirrors antes de grandes instalaciones.
-\end{tipbox}
+%\begin{tipbox}
+%Si usas \texttt{reflector} recuerda actualizar mirrors antes de grandes instalaciones.
+%\end{tipbox}
+El paquete \pkg{reflector} \cite{reflector-arch} es un script de python que se encarga de actualizar la lista de espejos
+utilizada para instalar paquetes usando pacman. Dicho paquete incluye un .service y un .timer que se pueden configurar.
+Reflector permite configurar la generación de la lista modificando el archivo de configuración que se encuentra en /etc/xdg/reflector/reflector.conf.
+\newpage
+Un ejemplo de configuración, en el que se ordenan por velocidad y se eligen solo los 10 mejores sería:\\
+%\lstinputlisting{/etc/xdg/reflector/reflector.conf}
+\inputminted{text}{/etc/xdg/reflector/reflector.conf}
