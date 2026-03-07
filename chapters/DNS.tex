@@ -1,0 +1,68 @@
+%TODO: Añadir configuración de iwd
+Hay muchas formas de configurar /etc/resolv.conf y muchos argumentos para usar un método u otro.
+Entre los métodos se incluye la configuración por \pkg{NetworkManager}, o mediante el uso de programas
+específicos basados en DHCP como \pkg{dhclient} (esta clase de solución es la más coherente con la filosofía UNIX\footnote{"Do one thing and do it well", el software debería de ser minimalista y modular.}).\\
+
+Si el lector ha optado por utilizar \pkg{NetworkManager}, entonces no necesitará preocuparse de popular /etc/resolv.conf, puesto que en su configuración por defecto
+este gestor de conexiones ya edita dicho archivo (normalmente a través de systemd-resolved). En ese caso, el flujo sería:
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node/.style={rectangle, draw, rounded corners, minimum width=3.2cm, minimum height=6mm, align=center},
+  arr/.style={-Latex, thick}
+]
+\node[node] (DHCP) {Servidor DHCP};
+\node[node, below=1.2cm of DHCP] (net) {NetworkManager};
+\node[node, right=2.4cm of net] (sys) {systemd-resolved};
+\node[node, right=2.4cm of sys] (conf) {/etc/resolv.conf};
+\draw[arr] (DHCP) -- (net);
+\draw[arr] (net) -- (sys);
+\draw[arr] (sys) -- (conf);
+\end{tikzpicture}
+\caption{Flujo desde el servidor DHCP hasta DNS}
+\end{figure}
+
+Aunque lo que queda de sección concierne a aquellos usuarios que hayan optado por usar \pkg{iwd}, se ha dejado
+como una sección a parte en el caso en el que los usuarios de \pkg{NetworkManager} quieran tener varios métodos
+para completar /etc/resolv.conf, en cuyo caso se aconseja instalar \pkg{openresolv} para la sincronización de escrituras sobre el archivo.\\
+
+En este caso aprovecharemos que \pkg{iwd} tiene la capacidad de interactuar con el servidor DHCP y usaremos systemd-resolved
+para acabar con un flujo parecido al que tiene \pkg{NetworkManager}.\\
+
+Para ello es necesario habilitar systemd-resolved, esto creará un stub que escuchará en el puerto 53 (puerto para DNS),
+de esta manera cuando se quiera consultar un dominio, resolv.conf apuntará a dicho puerto y systemd-resolved hará el resto del trabajo.
+En una terminal:
+
+\begin{minted}{bash}
+  $ sudo sytemctl enable --now systemd-resolved #habilitar systemd-resolved
+  $ sudo ln -s /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf #enlazar el stub a resolv.conf
+\end{minted}
+\newpage
+Si observamos /etc/resolv.conf, debería de aparecer algo como lo que sigue:
+\begin{minted}{text}
+  # This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+  # Do not edit.
+  #
+  # This file might be symlinked as /etc/resolv.conf. If you're looking at
+  # /etc/resolv.conf and seeing this text, you have followed the symlink.
+  #
+  # This is a dynamic resolv.conf file for connecting local clients to the
+  # internal DNS stub resolver of systemd-resolved. This file lists all
+  # configured search domains.
+  #
+  # Run "resolvectl status" to see details about the uplink DNS servers
+  # currently in use.
+  #
+  # Third party programs should typically not access this file directly, but only
+  # through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+  # different way, replace this symlink by a static file or a different symlink.
+  #
+  # See man:systemd-resolved.service(8) for details about the supported modes of
+  # operation for /etc/resolv.conf.
+
+  nameserver 127.0.0.53
+  options edns0 trust-ad
+  search .
+\end{minted}
+
+Lo único que faltaría sería configurar iwd para que utilice systemd-resolved:

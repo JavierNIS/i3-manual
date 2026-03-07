@@ -1,6 +1,35 @@
-%\begin{lstlisting}[language=bash]
-%# ejemplo placeholder: iniciar iwctl, conectar a red
-%iwctl
-%device list
-%station wlan0 connect "MiSSID"
-%\end{lstlisting}
+%TODO: incluir la configuración de eduroam y porqué utilizar iwd
+\subsection{Introducción a iwd}
+\pkg{iwd}\cite{iwd-arch} es un gestor de conexiones inalámbricas desarrollado por intel como sustituto de \pkg{wpa\_supplicant}.
+El objetivo es ser más eficiente con los recursos a la hora de gestionar dichas conexiones.\\
+
+\pkg{wpa\_supplicant} es un programa para conexiones WPA, WPA2, WPA3\footnote{En otras palabras, para conexiones Wi-Fi} que actúa
+como suplicante, puede ser utilizado por programas como \pkg{NetworkManager} como backend al igual que \pkg{iwd}. La principal diferencia
+es que \pkg{iwd} intenta aprovechar lo máximo posible la funcionalidad ofrecida por el kernel, mientras mantiene reducido el número de dependencias.\\
+
+Se puede usar como standalone (que es como se utilizará en esta guía), también se puede usar como backend para \pkg{NetworkManager},
+systemd-networkd y otros.\\
+
+Hay que tener en cuenta que este guión está pensado para utilizarse junto a systemd, así que la configuración que se recomienda
+utilizar estará basada en el uso de systemd-resolved para la configuración del DNS (más información en el punto \ref{sec:ConfDNS})\\
+
+Aunque en la Wiki de Arch se menciona, es recomendable instalar algún front-end como interfaz gráfica, en este caso se recomienda \pkg{impala},
+una TUI moderna que funciona muy bien en cualquier entorno gráfico.\\
+
+Aunque se use \pkg{impala} (o cualquier front-end gráfico que se quiera), es recomendable saber manejarse con iwd directamente.
+Por un lado se pueden ejecutar comandos mediante el modo interactivo:
+\begin{minted}{bash}
+  $ iwctl #ejecutar modo interactivo
+  $ [iwd] device list #ver las interfaces del sistema, para el ejemplo se asume que wlan0 es la interfaz de Wi-Fi
+  $ [iwd] station wlan0 scan #scanear redes Wi-Fi
+  $ [iwd] station wlan0 get-networks #devuelve una lista (que se puede seguir actualizando si sigue scaneando) con las redes disponibles
+  $ [iwd] station wlan0 connect SSID #SSID es el nombre de la Wi-Fi, pedirá una contraseña
+  $ [iwd] station wlan0 disconnect #desconectarse de la red
+  $ [iwd] station wlan0 show #muestra información de la interfaz
+  $ [iwd] help #Ayuda sobre comando extremadamente útil
+\end{minted}
+
+Se puede hacer la conexión en un solo comando, pero es recomendable usar el modo interactivo si no se está usando un front-end.
+\newpage
+\subsection{Configuración de eduroam}
+En proceso
