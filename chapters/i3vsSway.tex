@@ -1,0 +1,25 @@
+El objetivo de este manual es ofrecer una guía para configurar gestores de ventana como i3wm o sway, pero es de interés
+entender como funcionan los servidores gráficos que permiten el funcionamiento de las interfaces de usuario.
+
+\subsection{Qué son los servidores gráficos}
+
+Un servidor gráfico es un programa que se encarga de gestionar recursos limitados relacionados con interfaces gráficas.
+En otras palabras, esta clase de programas son los responsables de la comunicación entre programas gráficos mientras
+gestiona los recursos\footnote{Espacio en la pantalla, superposición de programas, configuración de pantallas y framebuffers, DPI...} que a cada programa se le permite ocupar.\\
+
+En la actualidad, esta clase de programas son muy complejos, pero en Linux hay principalmente dos: X11 y Wayland. 
+X11\cite{X11-server} es la versión número 11 del protocolo X, la cual lleva siendo la versión principal por más de 40 años.
+Este protocolo tiene el problema de que su estructura está basada en entornos gráficos más simples, por lo que tiene peor
+soporte de sistemas multi monitor y/o con distintas resoluciones. A su vez, el protocolo tiene pocas comprobaciones de seguridad
+sobre la información a la que pueden acceder a los distintos procesos, lo cual, desde un punto de vista de scripting, es muy útil,
+pero a su vez reduce mucho la seguridad del sistema. El lado bueno es la estabilidad respecto al hardware, suele usarse como fallback
+en muchos casos y tiende a funcionar mejor con las gráficas de Nvidia.\\
+
+Por otro lado está wayland\cite{wayland-server}, el cual es un proyecto diseñado para solucionar los problemas que presentaba X11 que 
+tiene ya 17 años de desarrollo. Este protocolo carece de los problemas clásicos de X11, \footnote{el soporte multi monitor, sobre todo al hacer hot-plugging, es muy bueno. También mejora muchísimo la seguridad del sistema}
+en cambio, entre sus principales problemas se tiene que el entorno de desarrollo sigue siendo inmaduro,\footnote{cabe recalcar que con cada año va mejorando, hay gran aceptación por parte de las distribuciones, pero sigue teniendo problemas en cuanto a software para automatización y scripting.}
+tiende a tener mayor inestabilidad (tanto por software como hardware).\footnote{Este es el principal problema/crítica que se puede hacer al proyecto, que se realizó como un "borrón y cuenta nueva", lo que implica que a lo largo de los 17 años se han encontrado con multitud de edge-cases que ya estaban solucionados en X11.}
+\\
+
+\subsection{¿Qué servidor gráfico es recomendable utilizar?}
+
