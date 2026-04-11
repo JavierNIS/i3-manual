@@ -19,7 +19,20 @@ Por otro lado está wayland\cite{wayland-server}, el cual es un proyecto diseña
 tiene ya 17 años de desarrollo. Este protocolo carece de los problemas clásicos de X11, \footnote{el soporte multi monitor, sobre todo al hacer hot-plugging, es muy bueno. También mejora muchísimo la seguridad del sistema}
 en cambio, entre sus principales problemas se tiene que el entorno de desarrollo sigue siendo inmaduro,\footnote{cabe recalcar que con cada año va mejorando, hay gran aceptación por parte de las distribuciones, pero sigue teniendo problemas en cuanto a software para automatización y scripting.}
 tiende a tener mayor inestabilidad (tanto por software como hardware).\footnote{Este es el principal problema/crítica que se puede hacer al proyecto, que se realizó como un "borrón y cuenta nueva", lo que implica que a lo largo de los 17 años se han encontrado con multitud de edge-cases que ya estaban solucionados en X11.}
-\\
+\newpage
 
 \subsection{¿Qué servidor gráfico es recomendable utilizar?}
 
+Este apartado está dedicado a aquellos lectores que consulten este manual sin tener una intención clara
+de qué servidor gráfico utilizar. 
+Debido a que ya se han expuesto a grandes rasgos los beneficios e inconvenientes de cada modelo quedaría
+hacer una síntesis de los perfiles de usuario que podrían interesarse por un servidor u otro.\\
+
+Se recomienda instalar X11 (y por lo tanto i3wm) al usuario si prioriza el control sobre su sistema,
+la compatiblidad con hardware (en caso de que wayland le de problemas), la extensa documentación que hay
+sobre el software y si se conforma con un sistema menos seguro.\\
+
+Se recomienda instalar wayland (y por lo tanto sway) al usuario si prioriza la seguridad del sistema, un
+software que en la actualidad recibe mucho mantenimiento y mejoras, la buena documentación que hay sobre el software
+y si se conforma con un menor control del sistema, alguna incompatibilidad con el software (mayormente solucionado
+con xwayland) y no tiene problemas con su hardware.
