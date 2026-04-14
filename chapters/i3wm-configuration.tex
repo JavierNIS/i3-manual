@@ -1,9 +1,95 @@
+%TODO: añadir ejemplos de configuración
 i3wm es un gestor de ventanas en mosaico tiling window manager\footnote{Es decir, basado en árboles de estado, siendo el usuario el que controla la distribución de las ventanas manualmente.}
 para X11. La filosofía es la simplicidad, la configuración principal se hace en un único fichero de texto plano y el comportamiento
-del sistema está controlado por el teclado.
+del sistema está controlado por el teclado.\\
 
-\subsection{Instalación mínima}
+En secciones anteriores se ha cubierto el software a instalar para lograr una instalación mínima
+del sistema, así que en estas secciones se explicará la estructura básica de configuración y el software
+más relevante.
 
 \subsection{Estructura de \texttt{~/.config/i3/config}}
 
+Como se ha comentado anteriormente, i3wm cuando inicia busca el archivo \texttt{~/.config/i3/config}
+para obtener la configuración realizada por el usuario. Aunque se puede usar la keyword \textbf{include}
+para utilizar múltiples archivos.
+
+Al iniciar i3wm por primera vez este archivo no existirá, por lo que i3wm invocará una ventana preguntando
+al usuario si quiere que genere la configuración por defecto. Para los usuarios con poca experiencia se 
+les recomienda empezar con la configuración por defecto.\\
+
+Dicho esto, se recomienda mirar la documentación para entender el funcionamiento del fichero de configuración\cite{i3wm-config}.
+Aún así, a continuación se incluyen ejemplos de configuración para demostrar el potencial de i3wm
+
 \subsection{Compositores y picom}
+\begin{tipbox}
+Este apartado es opcional, no es necesario tener un compositor para que i3wm funcione. Pero es útil
+para añadir animaciones y para arreglar el posible screen tearing causado por la falta de uno.
+\end{tipbox}
+
+Un compositor\cite{compositing-manager} es software que contiene buffers de las ventanas gráficas y combina efectos visuales
+para generar frames. De esta manera, se puede añadir animaciones, solucionar problemas como screen tearing,
+aplicar transparencia a ventanas, entre otros.\\
+
+Entre todos los compositors que hay disponibles, se recomienda utilizar \pkg{picom}, ya que es uno de lo más
+actualizados y eficientes\cite{picom-arch}. 
+El motivo por el que hay que instalar un compositor standalone surge por la filosofía minimalista de i3wm\footnote{Sway, aunque diseñado como un drop-in de i3wm para Wayland, tiene integrado un compositor, pero esto tiene que ver más con el funcionamiento de wayland que por la propia filosofía
+del gestor de ventanas}.
+Este gestor de ventanas no asume nada sobre la configuración del sistema, por lo que el usuario tiene que tomar
+esta clase de decisiones por su cuenta.\\
+
+Picom tiene buena documentación, se pueden encontrar comentarios explicando que hace cada cosa en el
+archivo de configuración que se puede encontrar en \texttt{/usr/share/doc/picom/picom/picom.conf.example}. También se pueden establecer reglas sobre opacidad,
+sombreado de ventanas, entre otros. Es recomendable copiar el este documento a \texttt{~/.config/picom.conf}.
+Algunas de las posibles modificaciones a la configuración encontrada en el sistema son:
+
+\inputminted{text}{./files/picom.conf}
+
+\begin{warnbox}
+Cuidado al activar use-damage ya que algunos drivers no están bien implementados, causando
+artefactos.
+\end{warnbox}
+
+Hay parte de la configuración que se podría optimizar en función del hardware que use cada uno, hasta cierto
+punto, los cambios propuestos son bastante generales y no suelen entrar en específicos. Se recomienda
+al lector el mirar la configuración directamente en internet por detalles\cite{picom-config}.
+
+\subsection{Rofi, el good for all de i3wm}
+
+El paquete \pkg{rofi}\cite{rofi-arch} incluye un binario que es muy útil en i3wm. Es un programa
+muy popular entre gestores de ventana basados en X11 y está muy integrado en los paquetes de arch linux,
+permitiendo instalar muchas de sus extensiones usando pacman directamente, sin tener que compilar ni añadir
+nuevos repositorios a la base de datos del gestor de paquetes.\\
+
+Aunque en las referencias se incluyen los paquetes extras que se pueden instalar, se considera conveniente
+incluir un listado a continuación.
+
+
+\begin{itemize}
+  \item \pkg{rofimoji}: Integración básica de Unicode para caracteres y emojis. (Recomendable)
+  \item \pkg{rofi-emoji}: Un selector de emojis integrado. (Extremadamente recomendable)
+  \item \pkg{rofi-power-menu\textsuperscript{AUR}}: Permite usar rofi como un menú para apagar, suspender, reiniciar\dots 
+    Especialmente útil si se plantea utilizar rofi para esta clase de tareas. (Recomendable según el caso)
+  \item \pkg{rofi-calc}: Permite realizar operaciones y conversiones entre unidades. (Extremadamente recomendable).
+\end{itemize}
+
+También se puede utilizar junto a algunos gestores de portapapeles como \pkg{clipmenu}, pero no suelen ser
+plug-and-play como todos los paquetes que hemos enseñado anteriormente.
+
+Además de ser un desktop application launcher\footnote{En este caso, una subclase caracterizada por una interfaz minimalista,
+de control por teclado y diseñado para lanzar aplicaciones o ejecutar acciones rápidamente sin navegación gráfica tradicional.},
+rofi permite la configuración, tanto de los modos\footnote{En términos de rofi, los modi} de uso como de
+la GUI. Por lo tanto, a continuación se presentan dos posibles configuraciones, una general, y otra específica de tema.
+
+\begin{tipbox}
+El ejemplo de configuración es candidato de ser movido a un apéndice propio
+\end{tipbox}
+
+Por un lado, la configuración general existe en el archivo \texttt{~/.config/rofi/config.rasi}:
+\inputminted{text}{./files/rofi-config.rasi}
+
+Por otro lado, y como se presenta en la configuración general, los temas pueden residir en cualquier parte del sistema,
+pero por convención se recomienda utilizar el directorio \texttt{~/.config/rofi/} o \texttt{~/.config/rofi/themes}:
+\inputminted{text}{./files/rofi-theme.rasi}
+
+En este ejemplo se ha usado el tema de nord, adaptado por undiabler. Pero se recomienda al usuario a crear el suyo
+propio a partir de uno existente con la ayuda de la documentación de rofi\cite{rofi-docs}.

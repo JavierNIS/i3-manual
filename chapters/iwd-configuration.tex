@@ -1,4 +1,3 @@
-%TODO: incluir la configuración de eduroam y porqué utilizar iwd
 \subsection{Introducción a iwd}
 \pkg{iwd}\cite{iwd-arch} es un gestor de conexiones inalámbricas desarrollado por intel como sustituto de \pkg{wpa\_supplicant}.
 El objetivo es ser más eficiente con los recursos a la hora de gestionar dichas conexiones.\\
@@ -32,4 +31,27 @@ Por un lado se pueden ejecutar comandos mediante el modo interactivo:
 Se puede hacer la conexión en un solo comando, pero es recomendable usar el modo interactivo si no se está usando un front-end.
 \newpage
 \subsection{Configuración de eduroam}
-En proceso
+
+La UGR ofrece un script de python que hace el trabajo de configurar eduroam automáticamente,
+sin necesidad de que el estudiante tenga que configurarlo manualmente.
+El principal problema de esta configuración es que depende de que se esté
+utilizando \pkg{NetworkManager}, ya que el script asume que el sistema está basado
+en algún entorno de escritorio (que por defecto suelen traer \pkg{NetworkManager} en la mayoría
+de entornos populares)
+\\
+Debido a esto, el script fallará cuando se intente lanzar en sistemas basados en iwd,
+ya que busca la interfaz de \pkg{NetworkManager}. Una de las posibles soluciones es 
+la configuración manual, la cual escribiremos en /var/lib/iwd, que es donde iwd
+espera encontrar las configuraciones de red. Para ello, escribiremos en el archivo
+/var/lib/iwd/eduroam.8021x
+
+
+\inputminted{text}{./files/eduroam.8021x}
+
+Asegúrate de haber instalado el certificado de la UGR y que esté en /var/lib/iwd, es probable
+que tengas que convertir el certificado .cert a .pem como en el ejemplo. Para ello, puedes
+ejecutar el siguiente comando.
+
+\begin{minted}{bash}
+  /var/lib/iwd $ openssl x509 -in CA-UGR-eduroam.crt -outform PEM -out CA-UGR-eduroam.pem
+\end{minted}

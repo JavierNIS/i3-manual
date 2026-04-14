@@ -1,0 +1,12 @@
+[Security]
+EAP-Method=PEAP
+EAP-Identity=anonymous2022@ugr.es
+EAP-PEAP-CACert=/var/lib/iwd/CA-UGR-eduroam.pem
+EAP-PEAP-ServerDomainMask=*.ugr.es
+EAP-PEAP-Phase2-Method=MSCHAPV2
+EAP-PEAP-Phase2-Identity=estudianteejemplo@correo.ugr.es
+EAP-PEAP-Phase2-Password=passwordejemplo
+
+
+[Settings]
+AutoConnect=true

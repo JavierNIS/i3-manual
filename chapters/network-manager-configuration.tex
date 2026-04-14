@@ -1,1 +1,34 @@
-En proceso
+La configuración de \pkg{NetworkManager} es bastante directa en comparación\footnote{uno de sus puntos a favor en comparación con iwd}, 
+una vez instalado el paquete bastaría con hacer lo siguiente (antes de lanzar el servicio):
+
+\begin{minted}{bash}
+  $ sudo sytemctl enable --now systemd-resolved #habilitar systemd-resolved
+  $ sudo ln -s /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf #enlazar el stub a resolv.conf
+\end{minted}
+
+Tras ello, antes de iniciar NetworkManager hay que actualizar su configuración en \texttt{/etc/NetworkManager/NetworkManager.conf}
+\footnote{Se puede crear un archivo en \texttt{/etc/NetworkManager/conf.d/} en caso de que el usuario
+quiera separar la configuración de distintos aspectos de NetworkManager.}
+para incluir la siguiente línea:
+
+\begin{minted}{text}
+[main]
+dns=systemd-resolved
+\end{minted}
+
+Tras ello, sería cuestión de lanzar NetworkManager:
+\begin{minted}{bash}
+  $ sudo sytemctl enable --now NetworkManager #habilitar NetworkManager
+\end{minted}
+Si por algún motivo NetworkManager ya estuviera funcionando, entonces es tan simple como reiniciar
+los servicios:
+\begin{minted}{bash}
+  $ sudo sytemctl restart systemd-resolved
+  $ sudo sytemctl restart NetworkManager 
+\end{minted}
+
+Y para comprobar que está funcionando:
+\begin{minted}{bash}
+  $ resolvectl status #resolvectl es el cli de systemd-resolved
+  $ ls -la /etc/resolv.conf #debería de devolver el enlace creado anteriormente
+\end{minted}

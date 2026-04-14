@@ -1,9 +1,8 @@
-%TODO: Añadir configuración de iwd
-Hay muchas formas de configurar /etc/resolv.conf y muchos argumentos para usar un método u otro.
+Hay muchas formas de configurar \texttt{/etc/resolv.conf} y muchos argumentos para usar un método u otro.
 Entre los métodos se incluye la configuración por \pkg{NetworkManager}, o mediante el uso de programas
 específicos basados en DHCP como \pkg{dhclient} (esta clase de solución es la más coherente con la filosofía UNIX\footnote{"Do one thing and do it well", el software debería de ser minimalista y modular.}).\\
 
-Si el lector ha optado por utilizar \pkg{NetworkManager}, entonces no necesitará preocuparse de popular /etc/resolv.conf, puesto que en su configuración por defecto
+Si el lector ha optado por utilizar \pkg{NetworkManager}, entonces no necesitará preocuparse de popular \texttt{/etc/resolv.conf}, puesto que en su configuración por defecto
 este gestor de conexiones ya edita dicho archivo (normalmente a través de systemd-resolved). En ese caso, el flujo sería:
 \begin{figure}[ht]
 \centering
@@ -24,7 +23,7 @@ este gestor de conexiones ya edita dicho archivo (normalmente a través de syste
 
 Aunque lo que queda de sección concierne a aquellos usuarios que hayan optado por usar \pkg{iwd}, se ha dejado
 como una sección a parte en el caso en el que los usuarios de \pkg{NetworkManager} quieran tener varios métodos
-para completar /etc/resolv.conf, en cuyo caso se aconseja instalar \pkg{openresolv} para la sincronización de escrituras sobre el archivo.\\
+para completar \texttt{/etc/resolv.conf}, en cuyo caso se aconseja instalar \pkg{openresolv} para la sincronización de escrituras sobre el archivo.\\
 
 En este caso aprovecharemos que \pkg{iwd} tiene la capacidad de interactuar con el servidor DHCP y usaremos systemd-resolved
 para acabar con un flujo parecido al que tiene \pkg{NetworkManager}.\\
@@ -37,8 +36,7 @@ En una terminal:
   $ sudo sytemctl enable --now systemd-resolved #habilitar systemd-resolved
   $ sudo ln -s /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf #enlazar el stub a resolv.conf
 \end{minted}
-\newpage
-Si observamos /etc/resolv.conf, debería de aparecer algo como lo que sigue:
+Si observamos \texttt{/etc/resolv.conf}, debería de aparecer algo como lo que sigue:
 \begin{minted}{text}
   # This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
   # Do not edit.
@@ -65,4 +63,6 @@ Si observamos /etc/resolv.conf, debería de aparecer algo como lo que sigue:
   search .
 \end{minted}
 
-Lo único que faltaría sería configurar iwd para que utilice systemd-resolved:
+Lo único que faltaría sería configurar iwd para que utilice systemd-resolved, en \texttt{/etc/iwd/main.conf}
+hay que escribir:
+\inputminted{text}{./files/iwd-main.conf}

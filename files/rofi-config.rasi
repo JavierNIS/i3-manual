@@ -1,0 +1,23 @@
+configuration {
+  modi: "run,drun,window,emoji,calc";
+  font: "Iosevka 18";
+  fixed-num-lines: true;
+  show-icons: true;
+  display-run: "Applications:";
+  display-window: "Windows:";
+  timeout {
+      action: "kb-cancel";
+      delay:  0;
+  }
+}
+@theme "~/.config/rofi/nord.rasi"
+
+listview {
+  lines: 8;
+  columns: 2;
+}
+
+window{
+  width: 45%;
+}
+
