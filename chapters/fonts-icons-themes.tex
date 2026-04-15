@@ -1,7 +1,87 @@
+%TODO: Añadir los ejemplos de configuración
 \begin{warnbox}
 Esta sección aún está en desarrollo, por suerte la documentación de arch es extensa,
 así que se recomienda buscar información ahí.
 \end{warnbox}
+
+Independientemente de si se usa i3wm o sway, existen recursos gráficos que se comparten entre sí,
+como vienen a ser las fuentes, los iconos y los temas GTK/Qt. En esta sección se busca resumir
+la configuración de estos recursos para que el usuario pueda empezar a explorar posibles opciones.
+
 \subsection{Fuentes}
+
+Se recomienda la instalación de fuentes como \pkg{nerd-fonts}, ya que tienden a incluir
+muchos iconos en sus fuentes y hay una amplia selección de tipografías. Tanto
+monoespaciadas como fuentes con características especiales. Tanto i3wm como sway
+las manejan bien, por lo que no deberían de dar problemas de ningún tipo.
+
+Es altamente recomendable instalar más fuentes, como \pkg{ttf-dejavu}, \pkg{noto-fonts}
+y \pkg{noto-fonts-emoji}. Para comprobar si se ha instalado una fuente, se puede ejecutar
+
+\begin{minted}{bash}
+  $ fc-list | grep -i "JetBrains" #por ejemplo, buscar si JetBrains está instalado
+\end{minted}
+
+En el caso de haber instalado manualmente una fuente, es recomendable actualizar la caché
+del sistema, esto es posible con:
+
+\begin{minted}{bash}
+  $ fc-cache -fv #de esta manera regeneramos la caché del sistema.
+\end{minted}
+
+Para más información, se recomienda consultar la documentación oficial\cite{fonts-arch}.
+
 \subsection{Iconos}
-\subsection{Temas}
+
+Los gestores de archivos y algunas barras de estado (como \pkg{waybar} o \pkg{polybar}) usan
+paquetes de iconos GTK. Los más usados son:
+
+\begin{itemize}
+  \item \pkg{papirus-icon-theme}: icono plano moderno, amplia cobertura.
+  \item \pkg{numix-icon-theme}: alternativa clásica y ligera.
+  \item \pkg{hicolor-icon-theme}: tema base requerido por GTK, por lo que debe de estar instalado siempre.
+\end{itemize}
+
+Para más información, se recomienda consultar la documentación oficial\cite{icons-arch}.
+
+\subsection{Temas GTK}
+
+Las aplicaciones GTK, como son Thunar, gedit, entre otros, leen su tema desde \texttt{~/.config/gtk-3.0/settings.ini}
+y, si son programas basados en versiones más antiguas, desde \texttt{~/.gtkrc-2.0}.
+
+Existen tanto temas oscuros como claros, en este sentido, hay que ir buscando específicamente el paquete que sea desea
+descargar. Una vez elegidos los temas correctos, se pueden configurar modificando los archivos mencionados anteriormente,
+para ello, se dejan a continuación unos ejemplos de configuración:
+
+
+\begin{tipbox}
+  En Wayland la herramienta \pkg{nwg-look} (AUR) proporciona una interfaz gráfica equivalente a
+  \texttt{lxappearance} para configurar temas GTK sin necesidad de editar los ficheros a mano.
+  En X11 puedes usar directamente \pkg{lxappearance}.
+\end{tipbox}
+
+
+\subsection{Temas Qt}
+
+Las aplicaciones Qt no leen la configuración GTK. Para que sigan el mismo tema se usan los
+paquetes \pkg{qt5ct} y \pkg{qt6ct}. Para que sean efectivos los cambios, antes hay que decirle a los 
+programas donde deberían de buscar la configuración de QT, por ello, se añade a \texttt{.bashrc} la siguiente
+variable de entorno:
+
+\begin{minted}{bash}
+export QT_QPA_PLATFORMTHEME=qt5ct
+\end{minted}
+
+Tras ello, es cuestión de ejecutar \pkg{qt5ct} y elegir los temas que se deseen utilizar.
+
+\subsection{Cursor}
+
+El tema de cursor es independiente al servidor gráfico que se utilice, al igual que con los temas anteriores.
+Hay muchos temas de cursores, así que por simpleza se destaca \pkg{Adwaita}, que se encuentra incluido en
+\pkg{gnome-themes-extra} y es un cursor popular y ligero.
+
+Para aplicarlo globalmente hay que configurar \texttt{~/.icons/default/index.theme}, a continuación se propone un ejemplo
+de configuración\footnote{Como se puede observar en el ejemplo, el archivo se creó usando \pkg{lxappearance}, que se ha
+mencionado anteriormente como una opción para configurar los temas GTK}:
+
+\inputminted{ini}{./files/icons-index.theme}

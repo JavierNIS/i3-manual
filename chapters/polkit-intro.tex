@@ -1,0 +1,44 @@
+\pkg{polkit} es un toolkit/framework de autorización que permite a procesos sin privilegios 
+ejecutar acciones que normalmente requerirían permisos de superusuario. El ejemplo más básico es apagar el equipo.
+Si el lector ha estado siguiendo el manual y en algún momento ha reiniciado, se habrá percatado de que es necesario
+hacerlo como superusuario, mientras que en la mayoría de los entornos de escritorio este problema ya está solucionado
+(ya que suelen incluir su propio polkit ya configurado).
+
+\begin{itemize}
+  \item Montar y desmontar unidades desde un gestor de archivos (\pkg{Thunar}, \pkg{ranger}).
+  \item Suspender, hibernar o apagar el sistema desde un menú de usuario.
+  \item Gestionar redes con \pkg{NetworkManager} sin ser root.
+  \item Cambiar la hora del sistema o instalar impresoras.
+\end{itemize}
+
+\subsection{Agente de polkit}
+ 
+polkit se compone de un demonio (\texttt{polkitd}) y un \emph{agente}: una pequeña aplicación
+gráfica o de terminal que muestra el diálogo de autenticación cuando una acción lo requiere.
+ 
+En entornos minimalistas el demonio se instala con el sistema pero el agente debe arrancarse
+manualmente. Para i3wm y sway la opción más sencilla es \pkg{polkit-gnome}, como comentábamos
+anteriormente.
+
+Es necesario a su vez lanzarlo al inicio de sesión, por lo que se debería de incluir en \texttt{~/.config/i3/config}
+la siguiente línea:
+\begin{minted}{text}
+exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+\end{minted}
+
+\begin{tipbox}
+  Otras opciones de agente más ligeras son \pkg{lxqt-policykit} o \pkg{mate-polkit}. Instala y ejecuta
+  solo uno, ya que tener varios agentes activos simultáneamente puede causar diálogos duplicados.
+  Para comprobar si hay varios polkits corriendo, basta con hacer
+  \begin{minted}{bash}
+    $ ps aux | grep polkit
+  \end{minted}
+\end{tipbox}
+
+\subsection{Reglas de autorización}
+
+Polkit usa reglas escritas en JavaScript para versiones modernas. La reglas escritas por el usuario van en
+\texttt{/etc/polkit-1/rules.d/}, con extensión \texttt{.rules}.
+
+Los ficheros, como con muchos directorios de configuración, se cargan en orden lexicográfico, es decir,
+los prefijos numéricos controlan la prioridad.
