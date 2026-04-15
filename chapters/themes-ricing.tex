@@ -1,0 +1,79 @@
+\subsection{Instalación de notify-send y dunst}
+
+Se recuerda al lector que es libre de elegir el servidor de notificaciones que prefiera, pero, en este caso,
+se ha optado por utilizar dunst por familiaridad y porque funciona bastante bien por defecto.
+\\
+
+Por un lado, hay que instalar los paquetes \pkg{libnotify} y \pkg{dunst}, el primero sirve para tener
+\textbf{notify-send} disponible en el sistema, el segundo instala el servidor de notificaciones.
+Tras ello, se puede configurar el servidor mediante la configuración del archivo \texttt{~/.config/dunst/dunstrc}.
+Como ya se ha indicado, la configuración por defecto es bastante buena para probar el servicio, esta configuración
+se encuentra en \texttt{/usr/share/dunst/dunstrc}. En la siguiente parte de la sección se muestra una
+forma de configurar donde se lanza dunst.
+
+\subsection{startx y como se lanzan los servidores X11}
+Antes de empezar a configurar .Xresources, es necesario destacar y entender como funciona
+\textbf{startx}. Este es el diagrama de ejecución de startx:
+
+\begin{tikzpicture}[
+  node/.style={rectangle, draw, rounded corners, minimum width=3.2cm, minimum height=6mm, align=center},
+  arr/.style={-Latex, thick}
+]
+\node[node] (startx) {startx};
+\node[node, right=2.4cm of startx] (xinit) {xinit};
+\node[node, right=2.4cm of xinit] (xinitrc) {\textasciitilde/.xinitrc};
+\node[node, below=1.2cm of xinit] (xorg) {/usr/bin/Xorg \\ :0};
+\node[node, right=2.4cm of xorg] (xorgconf) {/etc/X11/xorg.conf.d/*};
+\node[node, below=1.2cm of xorg] (exportdisplay) {export DISPLAY=:0};
+\draw[arr] (startx) -- node[above] {wrapper} (xinit);
+\draw[arr] (xinit) -- node[above] {ejecuta} (xinitrc);
+\draw[arr] (xinit) -- node[left] {lanza servidor X} (xorg);
+\draw[arr] (xorg) -- node[above] {lee config} (xorgconf);
+\draw[arr] (xorg) -- node[right] {expone} (exportdisplay);
+\end{tikzpicture}
+
+Dicho en verso, cuando lanzamos startx lo que en verdad se está haciendo es lanzar un wrapper de xinit\cite{xinit-arch},
+este wrapper busca el script de inicialización del usuario, normalmente llamada \texttt{~/.xinitrc} y, tras
+ello, lanza el servidor X (ejecutando Xorg) junto a la inicialización que haya encontrado.
+\\
+Una vez se lanza el servidor X, este lee los archivos de configuración creados sobre dispositivos que se
+encuentran en \texttt{/etc/X11/xorg.conf}\footnote{Se ha obviado porque no es muy recomendable
+poner la configuración ahí}, tras lo cual, va ejecutando la configuración lexicográficamente y, a su vez,
+detecta el hardware conectado en el sistema\footnote{Monitores, teclados, etc. Esto solo lo hace una vez al lanzar el servidor}.
+
+En este caso, se destaca .Xresources porque son recursos X que no se añaden automáticamente con \textbf{xinit},
+a continuación se incluyen un ejemplo de configuración con explicaciones:
+\inputminted{text}{./files/.Xresources}
+
+\begin{itemize}
+  \item Xft.dpi: Permite definir el dpi\footnote{dots per inch} que usarán las aplicaciones gráficas.
+  \item Xcursor.size: Define el tamaño del cursor.
+  \item Xcursor.theme: Elige el tema utilizado por el cursor.
+\end{itemize}
+
+\begin{tipbox}
+Cabe destacar que el dpi definido es adecuado para pantallas con resoluciones 2K, 3K y quizás 4K.
+Para pantallas full HD se recomienda usar 90 o 92 de dpi.
+\end{tipbox}
+
+Este archivo se cargará usando el comando \textbf{xrdb} en .xinitrc, siendo un ejemplo de configuración
+el que sigue:
+\inputminted{text}{./files/.xinitrc}
+
+Quizás el lector se esté preguntando porqué estamos usando la opción --dpi 192 si ya hemos definido
+el dpi en \texttt{~/.Xresources}. Esto se debe a que muchas aplicaciones antiguas dependen de que la definición
+de la dpi se encuentre en xrandr. Lo único que se ha hecho con estas configuraciones es definir el dpi
+en dos posibles niveles.
+\\
+
+Cabe recordar que .xinitrc es un script, por lo que estamos haciendo es ejecutar comandos, primero definimos
+el dpi a nivel de \textbf{xrandr}, después incluimos la configuración hecha en \texttt{~/.Xresources},
+tras ello, lanzamos el compositor \textbf{picom}. Con \textbf{xset} establecemos que a los 250 milisegundos
+de mantener una tecla presionada se empiece a repetir la tecla 30 veces por segundo. Lanzamos el servidor de 
+notificaciones \textbf{dunst} y por último usamos \textbf{exec} para lanzar i3wm.
+\\
+
+Tras ello, podemos probar si el servidor de notificaciones se ha lanzado correctamente con el siguiente comando:
+\begin{minted}{bash}
+  $ notify-send "prueba"
+\end{minted}

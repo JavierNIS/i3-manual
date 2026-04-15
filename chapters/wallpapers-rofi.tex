@@ -1,0 +1,36 @@
+Vamos a empezar con el wallpaper, por un lado tenemos \pkg{nitrogen}, que está dedicado
+para establecer fondos de pantalla. Sin embargo, existe un programa más flexible que, además
+de permitir cambiar fondos de pantalla, se puede utilizar para otras partes de la configuración de
+i3wm\footnote{Visualización de imágenes, bastante más útil de lo que parece.}.
+
+En este caso, tras haber instalado el paquete, bastaría con añadir la siguiente línea a
+\texttt{~/.config/i3/config}:
+
+\begin{minted}{text}
+exec --no-startup-id feh --bg-scale ~/.local/share/wallpapers/imagen_que_va_a_ser_wallpaper.jpg
+\end{minted}
+
+En el proceso se creará el archivo \texttt{~/.fehbg}.
+
+Tras ello, podemos pasar a configurar la barra de estado, por defecto i3wm usa \textbf{i3bar} con una configuración
+básica\footnote{Diseñada especialmente para incluir cosas que podrían ser útiles.}
+Podemos cambiar esta configuración para usar i3status o, directamente, para usar polybar. A continuación un par de
+ejemplos de dichar configuración:
+
+\begin{minted}{text}
+#si se piensa utilizar i3bar, dentro de bar {
+status_command i3blocks -c ~/.i3/i3blocks.conf #ejemplo usando i3blocks.conf en un directorio específico
+status_command i3status -c ~/.i3/i3status.conf #ejemplo usando usando i3status, mucho más recomendable que blocks
+
+#en cambio si se está usando polybar, se puede usar usar un script como wrapper o lanzarlo directamente
+#pero es preferible el wrapper
+bindsym $mod+b exec bash -c '~/.config/polybar/launch.sh'
+\end{minted}
+
+A continuación se incluye un ejemplo de configuración de i3status.conf:
+\inputminted{text}{./files/i3status.conf}
+
+A pesar de que la filosofía de este documento es tener toda la documentación en un único pdf,
+las configuraciones de polybar pueden ser especialmente largas\footnote{Y como nota adicional, el autor
+es pésimo configurando polybar, por lo que no recomienda usar sus ejemplos.}. Por lo que se ha optado
+no incluir una configuración de polybar al manual.

@@ -1,0 +1,47 @@
+Cuando algo no funciona, lo primero que se debería de hacer es mirar los logs del sistema
+para comprobar que ha pasado. En Arch Linux, debido al uso de systemd, la mayoría de los registros
+pasan por \pkg{journald}\cite{journal-arch}, los logs específicos de Xorg son adicionales.
+
+\subsection{journalctl}
+
+\textbf{journalctl} es la herramienta utilizada para consultar el journal de systemd.
+También es posible usar \textbf{systemctl status servicio} para echar un ojo rápido a
+los logs de un servicio en concreto.
+
+A continuación se añaden ejemplos de ejecución de journalctl:
+\begin{minted}{bash}
+  $ journalctl -b #logs del arranque actual
+  $ journalctl -b 1 #logs del arranque anterior 
+  $ journalctl -f #seguir los logs en tiempo real
+  # filtros por servicio
+  $ journalctl -u NetworkManager
+  $ journalctl -u pipewire --user
+  $ journalctl -p err -b #solo errores
+  $ journalctl -p warning -b #solo advertencias
+  $ journalctl --since "1 hour ago" #logs de hace 1 hora
+\end{minted}
+
+\begin{tipbox}
+  Añadir \texttt{-e} para ir directamente al final del log y \texttt{-n 50} para ver solo las
+  últimas 50 líneas. La combinación \texttt{journalctl -xe} es muy común para diagnóstico
+  rápido tras un error.
+\end{tipbox}
+
+\subsection{Xorg.0.log (solo X11)}
+ 
+Cuando i3wm no arranca o la pantalla se queda en negro, el log de Xorg es el primer lugar donde
+mirar:
+ 
+\begin{minted}{bash}
+  # Log de la sesión X actual
+  $ cat /var/log/Xorg.0.log
+  # Filtrar solo errores y advertencias
+  $ grep -E "^\(EE\)|^\(WW\)" /var/log/Xorg.0.log
+\end{minted}
+ 
+Las líneas marcadas con \textbf{(EE)} son errores; las marcadas con \textbf{(WW)} son
+advertencias. La mayoría de las advertencias son inofensivas, pero los errores suelen indicar
+problemas con drivers o dispositivos.
+ 
+Si se usa \textbf{startx} en lugar de un display manager, el log también puede encontrarse en
+\texttt{~/.local/share/xorg/Xorg.0.log}.

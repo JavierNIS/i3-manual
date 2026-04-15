@@ -171,45 +171,20 @@ Incluye ejemplos de configuración, diagramas conceptuales y buenas prácticas.
 \chapter{Ricing y estética}
 \section{.Xresources y notify\_send}
 \input{chapters/themes-ricing.tex}
-\section{Wallpaper, bar (i3bar, waybar), y launchers (rofi)}
+\section{Wallpaper, bar (i3bar) y launchers (rofi)}
 \input{chapters/wallpapers-rofi.tex}
-\section{Ejemplos de configuración para picom, waybar y rofi}
-\input{chapters/picom-waybar-rofi-examples.tex}
-
-\chapter{Herramientas extra y flujo de trabajo}
-\section{Terminales recomendadas y atajos}
-\input{chapters/TUIs-recommended.tex}
-\section{Programas de usuario: gestor de archivos, navegador, terminal, compositor de texto}
-\input{chapters/userspace-programs-recommended.tex}
 
 \chapter{Solución de problemas y checklist}
-\section{Logs relevantes (journalctl, Xorg.0.log, sway logs)}
+\section{Logs relevantes (journalctl)}
 \input{chapters/logs-check.tex}
 \section{Problemas frecuentes}
 \input{chapters/problems.tex}
 
 \appendix
-\chapter{Cheat sheets}
-\input{chapters/cheatsheet.tex}
-
-\chapter{Ejemplo de diagrama conceptual}
-% ejemplo TikZ sencillo
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[
-  node/.style={rectangle, draw, rounded corners, minimum width=3.2cm, minimum height=6mm, align=center},
-  arr/.style={-Latex, thick}
-]
-\node[node] (tty) {TTY / Shell};
-\node[node, right=2.4cm of tty] (net) {Red \\ (iwctl / NM)};
-\node[node, right=2.4cm of net] (wm) {Stack Gráfico \\ (i3 / sway)};
-\node[node, below=of wm] (audio) {Audio \\ (PipeWire)};
-\draw[arr] (tty) -- (net);
-\draw[arr] (net) -- (wm);
-\draw[arr] (wm) -- (audio);
-\end{tikzpicture}
-\caption{Flujo general desde TTY hasta entorno gráfico}
-\end{figure}
+\chapter{Configuración i3wm en portátil}
+\inputminted{text}{./files/i3-config-portatil}
+\chapter{Configuración rofi de ejemplo}
+\inputminted{text}{./files/rofi-theme.rasi}
 
 % -----------------------
 %  BIBLIOGRAFÍA

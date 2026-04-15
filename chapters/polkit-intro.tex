@@ -33,6 +33,9 @@ exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
   \begin{minted}{bash}
     $ ps aux | grep polkit
   \end{minted}
+
+  A su vez, asegúrate de que el servicio de systemd polkit esté corriendo (debería de aparecer un proceso
+  llamado polkitd).
 \end{tipbox}
 
 \subsection{Reglas de autorización}
@@ -42,3 +45,13 @@ Polkit usa reglas escritas en JavaScript para versiones modernas. La reglas escr
 
 Los ficheros, como con muchos directorios de configuración, se cargan en orden lexicográfico, es decir,
 los prefijos numéricos controlan la prioridad.
+
+A su vez, las políticas que tienden a generarse automáticamente se pueden encontrar en \texttt{/usr/share/polkit-1/actions/},
+se recomienda encarecidamente no editar estas políticas a no ser que sea estrictamente necesario, es mejor crear reglas
+y dejar que polkit haga su trabajo.
+
+\begin{tipbox}
+  El motivo por el que no se entra en detalle es porque no se recomienda a los usuarios tocar las reglas
+  de polkit si no tienen experiencia. Aunque se pueden usar para relajar y fortalecer la seguridad el sistema,
+  es preferible no alejarse mucho del default.
+\end{tipbox}

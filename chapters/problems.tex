@@ -1,0 +1,75 @@
+\subsection{Como puedo establecer el teclado de mi idioma a español}
+
+Para ello es necesario añadir un archivo en \texttt{/etc/X11/xorg.conf.d/}, por ejemplo
+\texttt{00-keyboard.conf}, con la siguiente configuración:
+\inputminted{text}{./files/00-keyboard.conf}
+
+De esta manera todo teclado que se conected se considerará un teclado en español.
+Es posible que haya que hacer pequeños retoques en la configuración, como elegir el layout
+pc-105 entre otros. Sobre todo si se usan teclados con layouts extraños.
+
+\subsection{Como habilitar el tap para hacer click en el touchpad}
+
+Para ello es necesario añadir un archivo en \texttt{/etc/X11/xorg.conf.d/}, por ejemplo
+\texttt{70-synaptics.conf}, con la siguiente configuración:
+\inputminted{text}{./files/70-synaptics.conf}
+
+A su vez, se ha añadido la configuración de los botones\footnote{El por defecto está bien configurado,
+pero es mejor prevenir que curar.}. Una vez configurado y tras un reinicio, el touchpad debería
+de permitir hacer taps.
+
+\subsection{Como hacer hot-plugging de múltiples monitores en X11}
+
+Esto es mucho más complicado que los problemas anteriores, principalmente porque X11 no fue diseñado con soporte
+multi monitor en cuenta, la opción más simple consiste en el siguiente esquema:
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node/.style={rectangle, draw, rounded corners, minimum width=3.2cm, minimum height=6mm, align=center},
+  arr/.style={-Latex, thick}
+]
+\node[node] (udev) {Regla de udev};
+\node[node, below=1.2cm of DHCP] (systemd) {hotplug-monitor.service};
+\node[node, right=2.4cm of net] (script) {/usr/local/bin/hotplug-monitor.sh};
+\draw[arr] (udev) -- (systemd);
+\draw[arr] (systemd) -- (script);
+\end{tikzpicture}
+\caption{Flujo desde la regla udev hasta el hotplug de monitores}
+\end{figure}
+
+
+Empezamos definiendo una regla udev en \texttt{/etc/udev/rules.d/85-drm-hotplug.rules}, que contendrá
+lo siguiente:
+\inputminted{text}{./files/85-drm-hotplug.rules}
+
+Básicamente estamos diciéndole a udev que avise a systemd de que se ha conectado un monitor y
+que le interesa lanzar el servicio \textbf{hotplug-monitor.service}.
+
+Tras ello, definimos el servicio hotplug-monitor en \texttt{/etc/systemd/system/hotplug-monitor.service},
+con el siguiente contenido:
+\inputminted{text}{./files/hotplug-monitor.service}
+
+\begin{warnbox}
+  Se recuerda al lector de que se asegure de que las variables de entorno tienen los valores correctos una vez
+  haya copiado el .service.
+\end{warnbox}
+
+Y, como punto final, se define el script \texttt{/usr/local/bin/hotplug-monitor.sh}:
+\inputminted{text}{./files/hotplug-monitor.sh}
+
+El script es bastante largo, es de realización propia y está en inglés. Hay cosas a mejorar como por ejemplo
+que hay un error en el cálculo del framebuffer, calculando simpre las dimensiones correctas -1. También habría
+que buscar opciones para integrarlo de mejor manera para permitir al usuario colocar los monitores donde él quiera,
+porque por ahora el script solo los va poniendo todos a la izquierda.
+\\
+
+Tras ello, se pueden actualizar los servicios y reglas del sistema:
+\begin{minted}{bash}
+  $ systemctl daemon-reload
+  $ udevadm control --reload-rules
+  $ udevadm trigger
+\end{minted}
+
+Ya solo quedaría comprobar que funciona y mirar los logs en caso de que no sea así. Puede tardar
+un poco en actualizar todos los monitores.

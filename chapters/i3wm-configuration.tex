@@ -18,7 +18,7 @@ al usuario si quiere que genere la configuración por defecto. Para los usuarios
 les recomienda empezar con la configuración por defecto.\\
 
 Dicho esto, se recomienda mirar la documentación para entender el funcionamiento del fichero de configuración\cite{i3wm-config}.
-Aún así, a continuación se incluyen ejemplos de configuración para demostrar el potencial de i3wm
+Aún así, en los apéndices se incluyen ejemplos de configuración para demostrar el potencial de i3wm (debido a su longitud, no se incluyen aquí).
 
 \subsection{Compositores y picom}
 \begin{tipbox}
@@ -40,7 +40,7 @@ esta clase de decisiones por su cuenta.\\
 Picom tiene buena documentación, se pueden encontrar comentarios explicando que hace cada cosa en el
 archivo de configuración que se puede encontrar en \texttt{/usr/share/doc/picom/picom/picom.conf.example}. También se pueden establecer reglas sobre opacidad,
 sombreado de ventanas, entre otros. Es recomendable copiar el este documento a \texttt{~/.config/picom.conf}.
-Algunas de las posibles modificaciones a la configuración encontrada en el sistema son:
+Una de las posibles modificaciones a la configuración encontrada en el sistema 
 
 \inputminted{text}{./files/picom.conf}
 
@@ -80,16 +80,12 @@ de control por teclado y diseñado para lanzar aplicaciones o ejecutar acciones 
 rofi permite la configuración, tanto de los modos\footnote{En términos de rofi, los modi} de uso como de
 la GUI. Por lo tanto, a continuación se presentan dos posibles configuraciones, una general, y otra específica de tema.
 
-\begin{tipbox}
-El ejemplo de configuración es candidato de ser movido a un apéndice propio
-\end{tipbox}
-
 Por un lado, la configuración general existe en el archivo \texttt{~/.config/rofi/config.rasi}:
 \inputminted{text}{./files/rofi-config.rasi}
 
 Por otro lado, y como se presenta en la configuración general, los temas pueden residir en cualquier parte del sistema,
-pero por convención se recomienda utilizar el directorio \texttt{~/.config/rofi/} o \texttt{~/.config/rofi/themes}:
-\inputminted{text}{./files/rofi-theme.rasi}
+pero por convención se recomienda utilizar el directorio \texttt{~/.config/rofi/} o \texttt{~/.config/rofi/themes}. En este
+caso, la configuración se ha añadido en uno de los apéndices.
 
 En este ejemplo se ha usado el tema de nord, adaptado por undiabler. Pero se recomienda al usuario a crear el suyo
 propio a partir de uno existente con la ayuda de la documentación de rofi\cite{rofi-docs}.

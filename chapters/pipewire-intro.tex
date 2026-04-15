@@ -1,11 +1,80 @@
-Pipewire\cite{pipewire-arch} supone una mejora respecto a pulseaudio en cuanto a la gestión de recursos
-relacionados con salidas de audio\footnote{también conocido como sink.}. Pipewire es un stack de audio
-que ofrece un buen rendimiento y suele funcionar muy bien, pero pulseaudio\cite{pulseaudio-wiki} es el sistema
-que se usaba antiguamente y tiene mejor documentación, pero funciona peor y es bastante bloatware. La idea de esta sección es la siguiente,
-usar pipewire y configurarlo para usar las herramientas bien documentadas de pulseaudio.
+Pipewire\cite{pipewire-arch} es un servidor de audio y vídeo moderno que supone una mejora respecto a pulseaudio en cuanto a la gestión de recursos y eficiencia. 
+Pipewire busca reemplazar \pkg{PulseAudio}\footnote{software para audio de escritorio/bloatware} y 
+\pkg{JACK}\footnote{audio profesional de baja latencia}. A pesar de ello, tiene compatibilidad a nivel de API
+con estos paquetes, por lo que podemos aprovechar la madurez de las herramientas desarrolladas para pulseaudio
+con la eficiencia que ofrece pipewire.
+
+\subsection{Instalación básica}
+
+Es necesario instalar los siguientes paquetes:
+\begin{itemize}
+  \item \pkg{pipewire}: demonio principal para el audio y vídeo.
+  \item \pkg{pipewire-pulse}: capa de compatibilidad con PulseAudio\footnote{Asegúrate de que
+    pulseaudio-alsa, el paquete que redirige ALSA a PulseAudio, está desinstalado.}.
+  \item \pkg{pipewire-alsa}: redirige ALSA\footnote{Advanced Linux Sound Architecture\cite{alsa-wiki}.} a Pipewire.
+  \item \pkg{pipewire-jack}: compatibilidad con JACK.
+  \item \pkg{wireplumber}: gestor de sesiones para PipeWire.
+\end{itemize}
+
+Una vez instalado, hay que entender que como parte de la arquitectura pipewire se ejecuta como un servicio de usuario,
+no de sistema. Esto es más una cuestión de seguridad que otra cosa, se puede cambiar, pero es poco recomendable.
+Dicho eso, bastaría con asegurarse de que \pkg{pulseaudio} no está instalado o corriendo, y, tras ello, podemos
+iniciar pipewire:
+
+\begin{minted}{bash}
+  $ systemctl --user enable --now pipewire pipewire-pulse wireplumber
+\end{minted}
+
+Tras ello, podemos empezar a utilizar las herramientas de PulseAudio en un sistema que funciona con PipeWire.
 
 \subsection{Integración con herramientas de PulseAudio}
 
+Tras la ejecución anterior, podemos empezar a utilizar los comandos que usaríamos en un sistema con PulseAudio,
+si se ha instalado correctamente el siguiente comando debería de funcionar perfectamente:
 
+\begin{minted}{bash}
+ $ pactl info
+\end{minted}
 
-\subsection{Apps útiles}
+En específico, en \textbf{ServerName} debería de aparecer el valor \textbf{PulseAudio (on PipeWire X.Y.Z)}.
+A su vez, ya podemos ejecutar otros comandos de pactl, tales como el control de volumen:
+
+\begin{minted}{bash}
+  $ pactl set-sink-volume @DEFAULT_SINK@ +3% #subir
+  $ pactl set-sink-volume @DEFAULT_SINK@ -3% #bajar
+  $ pactl set-sink-mute @DEFAULT_SINK@ toggle #mute
+\end{minted}
+
+Los cuales ya podemos utilizar para la configuración de i3wm:
+
+\begin{minted}{text}
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +3% && $refresh_i3status
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -3% && $refresh_i3status
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
+\end{minted}
+
+\subsection{Bluetooth con PipeWire y aplicaciones recomendadas}
+
+Esta sección existe no solo para aprovechar e incluir la instalación de bluetooth y su configuración\footnote{Que en la mayoría de casos es automática.}
+con PipeWire, sino que se usará para recomendar dos GUIs muy útiles a la hora de gestionar las conexiones bluetooth
+y el audio.
+\\
+Por un lado, para instalar bluetooth hay que asegurarse de que están instalados los paquetes \pkg{bluez} y
+\pkg{bluez-utils}. Tras ello, hay que habilitar el servicio a nivel de \textbf{sistema} de bluetooth:
+\begin{minted}{bash}
+  $ systemctl enable --now bluetooth
+\end{minted}
+
+Tras ello, podemos utilizar \textbf{bluetoothctl} para establecer conexiones por cli:
+\begin{minted}{bash}
+  $ bluetoothctl
+  $ [bluetoothctl] power on
+  $ [bluetoothctl] scan on #aparecerán dispositivos con su MAC
+  $ [bluetoothctl] pair XX:XX:XX:XX:XX:XX
+  $ [bluetoothctl] connect XX:XX:XX:XX:XX:XX
+  $ [bluetoothctl] trust XX:XX:XX:XX:XX:XX
+\end{minted}
+
+En cuanto a las aplicaciones que se recomiendan, por un lado, está \pkg{bluetui}, una TUI
+para gestionar las conexiones bluetooth, por otro lado, para el gestión de audio de entrada y salida
+se recomienda \pkg{pavucontrol}\footnote{No se puede hacer el suficiente énfasis en lo útil que es esta herramienta}.
