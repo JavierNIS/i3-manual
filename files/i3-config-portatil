@@ -1,0 +1,563 @@
+# xprop to check window
+# xmodmap [ --pke ] view keymap
+##########################
+
+
+####################################################################
+######################## IMPORTANT SETTINGS ########################
+####################################################################
+
+########################## Alt and super key, in their respective order
+set $mod Mod1
+set $alt_mod Mod4
+
+########################## reload the configuration file
+bindsym $mod+Shift+c reload
+########################## restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
+bindsym $mod+Shift+r restart
+
+########################## title fonts
+font pango:Iosevka 11
+
+##########################gaps
+#for_window [class="^.*"] border normal [DEPRECATED]
+#for_window [class="^.*"] border pixel 2
+default_border pixel 2
+default_floating_border pixel 2
+set $definner 4
+set $defouter 2
+set $floatingx 8
+set $floatingy 28
+gaps inner $definner
+gaps outer $defouter
+
+####################################################################
+####################################################################
+######################## WORKSPACE SETTINGS ########################
+####################################################################
+####################################################################
+
+####################################################################
+######################### WORKSPACE NAMING #########################
+####################################################################
+
+#OLD SETUP
+#set $tag1 "1  "
+#set $tag2 "2  "
+#set $tag3 "3  "
+#set $tag4 "4  "
+#set $tag5 "5  "
+#set $tag6 "6  "
+#set $tag7 "7  "
+#set $tag8 "8  "
+#set $tag9 "9  "
+#set $tag0 "0  "
+#set $tag11 "11 F1"
+#set $tag12 "12 F2"
+#set $tag13 "13 F3"
+#set $tag14 "14 F4"
+#set $tag15 "15 F5"
+#set $tag16 "16 F6"
+#set $tag17 "17 F7"
+#set $tag18 "18 F8"
+#set $tag19 "19 F9"
+#set $tag20 "20 F10"
+
+#changed to work with polybar
+set $tag1 "1"
+set $tag2 "2"
+set $tag3 "3"
+set $tag4 "4"
+set $tag5 "5"
+set $tag6 "6"
+set $tag7 "7"
+set $tag8 "8"
+set $tag9 "9"
+set $tag0 "0"
+set $tag11 "11"
+set $tag12 "12"
+set $tag13 "13"
+set $tag14 "14"
+set $tag15 "15"
+set $tag16 "16"
+set $tag17 "17"
+set $tag18 "18"
+set $tag19 "19"
+set $tag20 "20"
+
+##########################
+
+bindsym $mod+1 workspace $tag1
+bindsym $mod+2 workspace $tag2
+bindsym $mod+3 workspace $tag3
+bindsym $mod+4 workspace $tag4
+bindsym $mod+5 workspace $tag5
+bindsym $mod+6 workspace $tag6
+bindsym $mod+7 workspace $tag7
+bindsym $mod+8 workspace $tag8
+bindsym $mod+9 workspace $tag9
+bindsym $mod+0 workspace $tag0
+
+########################## More workspaces, not used much but useful when needed
+#bindsym $mod+F1 workspace $tag11 
+#bindsym $mod+F2 workspace $tag12 
+#bindsym $mod+F3 workspace $tag13 
+#bindsym $mod+F4 workspace $tag14 
+#bindsym $mod+F5 workspace $tag15 
+#bindsym $mod+F6 workspace $tag16 
+#bindsym $mod+F7 workspace $tag17 
+#bindsym $mod+F8 workspace $tag18 
+#bindsym $mod+F9 workspace $tag19 
+#bindsym $mod+F10 workspace $tag20 
+
+####################################################################
+######################### WORKSPACE  RULES #########################
+####################################################################
+
+######################## WORKSPACE MOVEMENT ########################
+
+######################move container to workspace
+bindsym $mod+Shift+1 move container to workspace $tag1
+bindsym $mod+Shift+2 move container to workspace $tag2
+bindsym $mod+Shift+3 move container to workspace $tag3
+bindsym $mod+Shift+4 move container to workspace $tag4
+bindsym $mod+Shift+5 move container to workspace $tag5
+bindsym $mod+Shift+6 move container to workspace $tag6
+bindsym $mod+Shift+7 move container to workspace $tag7
+bindsym $mod+Shift+8 move container to workspace $tag8
+bindsym $mod+Shift+9 move container to workspace $tag9
+bindsym $mod+Shift+0 move container to workspace $tag0
+
+######################move container to second layer
+#bindsym $mod+Shift+F1 move container to workspace $tag11 
+#bindsym $mod+Shift+F2 move container to workspace $tag12 
+#bindsym $mod+Shift+F3 move container to workspace $tag13 
+#bindsym $mod+Shift+F4 move container to workspace $tag14 
+#bindsym $mod+Shift+F5 move container to workspace $tag15 
+#bindsym $mod+Shift+F6 move container to workspace $tag16 
+#bindsym $mod+Shift+F7 move container to workspace $tag17 
+#bindsym $mod+Shift+F8 move container to workspace $tag18 
+#bindsym $mod+Shift+F9 move container to workspace $tag19 
+#bindsym $mod+Shift+F10 move container to workspace $tag20 
+
+######################[move to] new workspace NOT USED
+#bindsym $mod+i exec i3-input -F "workspace \"%s\"" -P 'Workspace: '
+#bindsym $mod+Shift+i exec i3-input -F "move container to workspace \"%s\"" -P 'Move to workspace: '
+
+######################move IN right left NOT USED
+#bindsym $mod+Control+l workspace next
+#bindsym $mod+Control+h workspace prev
+
+######################move TO right left NOT USED
+#bindsym $mod+Shift+Control+Right move to workspace next
+#bindsym $mod+Shift+Control+Left move to workspace prev
+
+####################### WORKSPACE  POSITION  #######################
+
+#######################Configure where are they going to display
+
+#odd workspaces, these won't change
+workspace $tag1 output eDP-1
+workspace $tag3 output eDP-1
+workspace $tag5 output eDP-1
+workspace $tag7 output eDP-1
+workspace $tag9 output eDP-1
+workspace $tag11 output eDP-1
+workspace $tag13 output eDP-1
+workspace $tag15 output eDP-1
+workspace $tag17 output eDP-1
+workspace $tag19 output eDP-1
+
+#dual monitor setup with even workspaces
+workspace $tag2 output HDMI-1
+workspace $tag4 output HDMI-1
+workspace $tag6 output HDMI-1
+workspace $tag8 output HDMI-1
+workspace $tag0 output HDMI-1
+workspace $tag12 output HDMI-1
+workspace $tag14 output HDMI-1
+workspace $tag16 output HDMI-1
+workspace $tag18 output HDMI-1
+workspace $tag20 output HDMI-1
+
+
+###################### WORKSPACE  ASSIGNATION ######################
+
+assign [class="Alacritty"] $tag1
+assign [class="firefox"] $tag3
+#assign [class="Chromium"] $tag4
+assign [class="elecwhat"] $tag4
+#assign [class="Thunar"] $tag5
+#assign [class="Atril"] $tag6
+assign [class="TelegramDesktop"] $tag8
+assign [class="discord"] $tag8
+#assign [class="Solaar"] $tag0
+#assign [class="Spotify"] $tag0
+assign [class="pavucontrol"] $tag0
+assign [class="steam"] $tag9
+
+######################HTOP FOR THE WIN
+for_window [class="Alacritty" title="^htop$"] floating enable
+for_window [class="Alacritty" title="^htop$"] resize set 1200 720
+for_window [class="Alacritty" title="^htop$"] move position $floatingx $floatingy
+for_window [class="Alacritty" title="^htop$"] sticky enable
+
+######################NVTOP FOR THE WIN
+for_window [class="Alacritty" title="^nvtop$"] floating enable
+for_window [class="Alacritty" title="^nvtop$"] resize set 1200 720
+for_window [class="Alacritty" title="^nvtop$"] move position $floatingx 748
+for_window [class="Alacritty" title="^nvtop$"] sticky enable
+
+######################feh for screenshots
+for_window [class="quick-snap"] floating enable
+for_window [class="quick-snap"] move position center
+for_window [class="quick-snap"] sticky enable
+for_window [class="quick-snap"] border pixel 2
+
+######################fzf for clipboard with alacritty
+#for_window [class="Alacritty" title="^clipboard$"] floating enable
+#for_window [class="Alacritty" title="^clipboard$"] resize set 800 360
+#for_window [class="Alacritty" title="^clipboard$"] move position center
+#for_window [class="Alacritty" title="^clipboard$"] sticky enable
+#for_window [class="Alacritty" title="^clipboard$"] focus 
+
+######################gaming chair
+for_window [class="steam"] floating enable
+for_window [class="steam" title="^Steam$"] floating disable 
+
+######################bluetooth
+#for_window [class="Blueberry.py"] floating enable
+#for_window [class="Blueberry.py"] sticky enable
+
+######################spotify+spicefy error with https, ignore and move the cava window to the correct position
+for_window [class="zenity" title="^Error$"] kill, exec --no-startup-id sleep 0.5 && ~/.i3/bin/cava-reajust.sh $tag0
+
+####################################################################
+####################################################################
+######################## CONTAINER SETTINGS ########################
+####################################################################
+####################################################################
+
+####################################################################
+########################## COLOR SETTINGS ##########################
+####################################################################
+
+
+# define colors
+#abbaddon color
+set $abbaddon_col   #231f20
+#macragge blue 
+set $macragge_blue  #0d407f
+#zandri dust
+set $zandri_dust    #9e915c
+#light french blue 
+set $l_french_blue  #4380b6
+#retributor armour 
+set $retrib_armour  #c39e81
+#ulthuan grey 
+set $ulthuan_grey   #c7e0d9
+#dombull brown
+set $dombull_brown  #5d0009
+#celestra grey 
+set $celestra_grey  #90a8a8
+#ushabti bone
+set $ushabti_bone   #bbbb7f
+
+set $nord_background #2e3440
+set $nord_foreground #D8DEE9
+
+set $nord1  #3B4252
+set $nord2  #434C5E
+set $nord3  #4C566A
+set $nord5  #E5E9F0
+set $nord8  #88C0D0
+set $nord10 #5E81AC
+set $nord15 #B48EAD
+
+# set some nice colors  border         background     text           indicator
+client.focused          $macragge_blue $l_french_blue $abbaddon_col  $celestra_grey
+client.focused_inactive $zandri_dust   $ushabti_bone  $zandri_dust   $celestra_grey
+client.unfocused        $celestra_grey $macragge_blue $ushabti_bone  $celestra_grey
+client.urgent           $celestra_grey $dombull_brown $retrib_armour $celestra_grey
+
+
+####################################################################
+######################### SYSTEM  SETTINGS #########################
+####################################################################
+
+########################## BASIC COMMANDS ##########################
+
+######################### kill focused window
+bindsym $mod+Shift+q kill
+
+######################### start rofi (a program launcher), default is dmenu
+#bindsym $mod+d exec dmenu_run
+bindsym $mod+d exec --no-startup-id rofi -show run -theme ~/.config/rofi/config.rasi
+bindsym $alt_mod+d exec --no-startup-id rofi -show drun 
+bindsym $mod+Shift+d exec --no-startup-id rofi -show emoji
+bindsym $mod+c exec --no-startup-id rofi -show calc -no-show-match -no-persist-history
+
+######################### Use Mouse+$mod to drag floating windows to their wanted position
+floating_modifier $mod
+
+######################### Workspace toggle $mod + 'q'
+bindsym $mod+q workspace back_and_forth
+
+######################### Border toggle
+bindsym $mod+x border toggle
+
+
+######################### Screenshot
+### Permanent screenshots
+bindsym Print exec bash -c 'exec maim -u -f png "$(xdg-user-dir PICTURES)/screenshots/$(date +%F_%T).png"'
+bindsym Shift+Print exec bash -c 'exec maim -u -f png -s "$(xdg-user-dir PICTURES)/screenshots/$(date +%F_%T).png"'
+### Clipboard screenshots
+bindsym $alt_mod+Print exec maim -u -f png | xclip -selection clipboard -target image/png
+bindsym $alt_mod+Shift+Print exec maim -u -f png -s | xclip -selection clipboard -target image/png
+### Quick-snaps
+bindsym Ctrl+Print exec maim -u -f png -m 10 -s /tmp/quick-snap.png && feh --class quick-snap /tmp/quick-snap.png
+
+######################### CONTROL COMMANDS #########################
+
+######################### Pulse Audio controls
+set $refresh_i3status killall -SIGUSR1 i3status
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +3% && $refresh_i3status
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -3% && $refresh_i3status
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
+
+######################### Media player controls
+bindsym XF86AudioPlay exec mpc toggle
+bindsym XF86AudioPause exec mpc pause
+bindsym XF86AudioNext exec mpc next
+bindsym XF86AudioPrev exec mpc prev
+
+#bindsym XF86Launch1 exec xset dpms force off
+exec --no-startup-id xset s off -dpms
+
+######################### Brightness control
+set $step 5%
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +$step
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set $step-
+exec_always --no-startup-id brightnessctl set 40%
+
+#exec_always --no-startup-id swayidle \
+#              timeout 5 'bash -c "brightnessctl set 30% && notify-send -u low Idle: dimmed to 30%"' \
+#              timeout 420 'bash -c "~/.i3/bin/i3-lock.sh"' \
+#              timeout 900 'bash -c "notify-send -u critical \"Suspending in 10s\" && sleep 10 && systemctl suspend"' \
+#              resume 'bash -c "brightnessctl set 100% && notify-send -u low Resumed: brightness restored"' \
+#              before-sleep '~/.i3/bin/i3-lock.sh'
+exec_always --no-startup-id /usr/bin/update-xidlehook-power-profile.sh
+
+######################### doesn't cause issues like coordinate transformation matrix, instead it just disables acceleration
+#exec_always --no-startup-id xinput set-prop 'pointer:Razer Razer Viper Ultimate Dongle' 'libinput Accel Profile Enabled' 0 1 0
+#exec_always --no-startup-id xinput set-prop 'pointer:Razer Razer Viper Ultimate' 'libinput Accel Profile Enabled' 0 1 0
+
+########################## MODE  SETTINGS ##########################
+
+######################### simple menu
+mode "(l)ock (s)leep (h)ybernate (r)eboot (p)oweroff (e)xit-i3" {
+        bindsym l exec ~/.i3/bin/i3-lock.sh; mode "default"
+        bindsym s exec ~/.i3/bin/i3-lock.sh && sleep 0.5 && systemctl suspend; mode "default"
+        bindsym h exec ~/.i3/bin/i3-lock.sh && sleep 0.5 && systemctl hibernate; mode "default"
+        bindsym p exec systemctl poweroff; mode "default"
+        bindsym r exec systemctl reboot; mode "default"
+        bindsym e exec --no-startup-id i3-msg exit; mode "default"
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+}
+bindsym $mod+Shift+e mode "(l)ock (s)leep (h)ybernate (r)eboot (p)oweroff (e)xit-i3"
+
+######################### resize windows
+mode "resize" {
+        bindsym h resize shrink width 5 px or 5 ppt
+        bindsym j resize grow height 5 px or 5 ppt
+        bindsym k resize shrink height 5 px or 5 ppt
+        bindsym l resize grow width 5 px or 5 ppt
+
+        #greater resize
+        bindsym Shift+h resize shrink width 10 px or 10 ppt
+        bindsym Shift+j resize grow height 10 px or 10 ppt
+        bindsym Shift+k resize shrink height 10 px or 10 ppt
+        bindsym Shift+l resize grow width 10 px or 10 ppt
+
+        #back to normal: Enter or Escape
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
+
+######################### gaps mode, isn't used a lot? could be removed
+bindsym $mod+g mode "$mode_gaps"
+set $mode_gaps gaps: (o) outer, (i) inner
+set $mode_ogaps ogaps: (+) increase, (-) decrease, (0) set 0, (d) default gap
+set $mode_igpas igaps: (+) increase, (-) decrease, (0) set 0, (d) default gap
+
+mode "$mode_gaps" {
+  bindsym o       mode "$mode_ogaps"
+  bindsym i       mode "$mode_igaps"
+  bindsym Return  mode "default"
+  bindsym Escape  mode "default"
+}
+
+mode "$mode_ogaps" {
+  bindsym plus gaps outer current plus 5
+  bindsym minus gaps outer current minus 5
+  bindsym 0 gaps outer current set 0
+  bindsym d gaps outer current set $defouter
+
+  bindsym Return mode "default"
+  bindsym Escape mode "default"
+}
+
+mode "$mode_igaps" {
+  bindsym plus gaps inner current plus 5
+  bindsym minus gaps inner current minus 5
+  bindsym 0 gaps inner current set 0
+  bindsym d gaps inner current set $definner
+
+  bindsym Return mode "default"
+  bindsym Escape mode "default"
+}
+
+######################### enable the bars
+
+bindsym $mod+b bar mode toggle
+bar {
+        i3bar_command /usr/bin/i3bar
+        status_command i3status -c ~/.i3/i3status.conf
+        font pango:Iosevka 10
+        tray_output primary
+        colors {
+          background $nord_background
+          statusline $nord_foreground
+
+          focused_workspace  $nord3 $nord8 $nord1
+          active_workspace   $nord3 $nord8 $nord5
+          inactive_workspace $nord8 $nord1 $nord5
+          urgent_workspace   $nord15 $nord1 $nord5
+        }
+}
+
+#bindsym $mod+b exec bash -c '~/.config/polybar/launch.sh'
+
+####################################################################
+########################## FOCUS COMMANDS ##########################
+####################################################################
+
+######################### change focus
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+######################### move focused window
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+######################### change focus between tiling / floating windows
+bindsym $mod+space focus mode_toggle
+
+######################### focus the parent container
+bindsym $mod+a focus parent
+
+######################### focus the child container
+bindsym $mod+z focus child
+
+######################### focus urgent lasted $mod+'='
+bindcode $mod+21 [urgent=latest] focus
+
+######################### focus follow mouse
+focus_follows_mouse no
+
+
+####################################################################
+######################### LAYOUT  COMMANDS #########################
+####################################################################
+
+######################### split in horizontal orientation
+bindsym $mod+Shift+v split h
+
+######################### split in vertical orientation
+bindsym $mod+v split v
+
+######################### enter fullscreen mode for the focused container
+bindsym $mod+f fullscreen
+
+######################### change container layout (stacked, tabbed, toggle split)
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+######################### toggle tiling / floating
+bindsym $mod+Shift+space floating toggle
+
+######################### scratchpad
+bindsym $mod+minus scratchpad show
+bindsym $mod+Shift+minus move scratchpad
+
+
+####################################################################
+####################################################################
+######################### PROGRAM SETTINGS #########################
+####################################################################
+####################################################################
+
+####################################################################
+######################### STARTUP PROGRAMS #########################
+####################################################################
+
+#########################other
+exec --no-startup-id nm-applet
+exec --no-startup-id dex --autostart --environment i3
+#exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+exec --no-startup-id ibus-daemon --xim -d -r
+#exec --no-startup-id ~/.config/polybar/launch.sh --cuts
+#exec --no-startup-id ~/.i3/bin/bar
+#exec --no-startup-id dunst
+
+
+#########################wallpaper/
+#########################headset/
+#########################bloatware
+exec alacritty
+exec sh -c 'LD_PRELOAD=/usr/local/lib/spotify-adblock.so spotify-launcher'
+#exec elecwhat
+
+######################### this is no longer used here, it should be used if spotify doesn't throw an error at start
+#exec --no-startup-id sleep 0.4 && ~/.i3/bin/cava-reajust.sh $tag0
+#exec --no-startup-id caffeine start
+
+####################################################################
+########################## OTHER PROGRAMS ##########################
+####################################################################
+
+######################### start a terminal
+bindsym $mod+Return exec alacritty
+
+######################### reminder
+bindsym $mod+apostrophe exec i3-input -F "exec sh -c 'sleep %s && notify-send Remember-%ss-ago!' -P 'Remind after: ' -P 'Title: '"
+
+######################### nvim
+bindsym $mod+$alt_mod+n exec alacritty -e nvim
+bindsym $mod+$alt_mod+Shift+n exec alacritty -e vim
+
+######################### htop y nvtop
+bindsym $mod+$alt_mod+h exec alacritty --title htop -e htop
+bindsym $mod+$alt_mod+Ctrl+h exec alacritty --title nvtop -e nvtop
+
+######################### explore
+bindsym $mod+$alt_mod+r exec alacritty -e ranger
+
+######################### browser
+bindsym $mod+$alt_mod+f exec firefox
+bindsym $mod+$alt_mod+Shift+f exec firefox --private-window
+
+######################### Spotify
+bindsym $mod+$alt_mod+s exec sh -c 'LD_PRELOAD=/usr/local/lib/spotify-adblock.so spotify-launcher'
+bindsym $mod+$alt_mod+Shift+s exec ~/.i3/bin/cava-reajust.sh $tag0
+
+######################### clipmenu
+#bindsym $alt_mod+c exec --no-startup-id alacritty --option window.opacity=0.5 --title clipboard -e bash -c 'CM_LAUNCHER=fzf clipmenu -i'
